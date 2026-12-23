@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Inventory & Orders API (Laravel + eBay)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost" },
+    { "key": "ebay_sandbox_url", "value": "https://api.sandbox.ebay.com" },
+    { "key": "ebay_access_token", "value": "PASTE_YOUR_SANDBOX_ACCESS_TOKEN_HERE" }
+  ],
+  "item": [
+    {
+      "name": "Local Laravel API",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/products"
+          }
+        },
+        {
+          "name": "List Low Stock Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/products?low_stock=true"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PM-5005\",\n  \"title\": \"Postman Test Webcam\",\n  \"price\": 59.99,\n  \"stock_qty\": 15\n}"
+            },
+            "url": "{{base_url}}/api/products"
+          }
+        },
+        {
+          "name": "List Orders (with Items)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/orders"
+          }
+        },
+        {
+          "name": "Create Local Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_email\": \"postman-buyer@example.com\",\n  \"items\": [\n    { \"product_id\": 1, \"qty\": 1 }\n  ]\n}"
+            },
+            "url": "{{base_url}}/api/orders"
+          }
+        },
+        {
+          "name": "Trigger eBay Sync",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/api/integrations/ebay/sync"
+          }
+        }
+      ]
+    },
+    {
+      "name": "eBay Sandbox API (Direct)",
+      "item": [
+        {
+          "name": "Get Fulfillment Orders (Sandbox)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ebay_access_token}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{ebay_sandbox_url}}/sell/fulfillment/v1/order?limit=10"
+          }
+        }
+      ]
+    }
+  ]
+}
